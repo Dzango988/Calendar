@@ -24,9 +24,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="16dp"
-                android:layout_marginBottom="14dp"
-                app:cardElevation="0dp"
-                app:cardCornerRadius="28dp"
+                android:layout_marginBottom="12dp"
+                app:cardElevation="5dp"
+                app:cardCornerRadius="32dp"
                 app:cardBackgroundColor="@color/glass_card"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/glass_stroke">
@@ -35,7 +35,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp"
+                    android:background="@drawable/bg_glass_panel">
 
                     <!-- Заголовок месяца и кнопки навигации -->
                     <LinearLayout
@@ -43,13 +44,14 @@
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingBottom="8dp">
+                        android:paddingBottom="12dp">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPrevMonth"
                             style="@style/Widget.Material3.Button.IconButton"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            app:backgroundTint="@color/glass_card"
                             app:icon="@drawable/ic_arrow_left"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp" />
@@ -60,15 +62,17 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            android:fontFamily="sans"
                             android:textStyle="bold"
                             tools:text="Апрель 2026" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnNextMonth"
                             style="@style/Widget.Material3.Button.IconButton"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            app:backgroundTint="@color/glass_card"
                             app:icon="@drawable/ic_arrow_right"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp" />
@@ -97,8 +101,8 @@
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginBottom="8dp"
                 android:visibility="gone"
-                app:cardElevation="0dp"
-                app:cardCornerRadius="28dp"
+                app:cardElevation="5dp"
+                app:cardCornerRadius="32dp"
                 app:cardBackgroundColor="@color/glass_card"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/glass_stroke"
@@ -108,7 +112,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp"
+                    android:background="@drawable/bg_glass_panel">
 
                     <!-- Заголовок дня + кнопка добавить -->
                     <LinearLayout
@@ -123,7 +128,8 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textAppearance="?attr/textAppearanceTitleSmall"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:fontFamily="sans"
                             android:textStyle="bold"
                             android:textColor="?attr/colorOnSurface"
                             tools:text="1 апреля 2026" />
@@ -132,8 +138,15 @@
                             android:id="@+id/btnAddForDay"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="36dp"
-                            android:text="+ Добавить"
+                            android:layout_height="42dp"
+                            android:text="Добавить"
+                            app:icon="@drawable/ic_add"
+                            app:iconGravity="textStart"
+                            app:iconPadding="3dp"
+                            app:backgroundTint="@color/glass_card"
+                            app:strokeWidth="1dp"
+                            app:strokeColor="@color/glass_stroke"
+                            android:textColor="?attr/colorPrimary"
                             android:textSize="13sp"
                             android:fontFamily="sans"
                             android:textStyle="normal"
@@ -183,10 +196,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        app:backgroundTint="?attr/colorPrimary"
-        app:tint="?attr/colorOnPrimary"
+        app:backgroundTint="?attr/colorPrimaryContainer"
+        app:tint="?attr/colorOnPrimaryContainer"
         android:layout_margin="@dimen/fab_margin"
-        android:layout_marginBottom="72dp"
+        android:layout_marginBottom="24dp"
         android:contentDescription="@string/add_date"
         app:srcCompat="@drawable/ic_add" />
 
