@@ -49,14 +49,7 @@ class MainActivity : AppCompatActivity() {
         applyPaletteBackground()
 
         setSupportActionBar(binding.toolbar)
-        binding.toolbar.menu.add("Оформление").apply {
-            setIcon(android.R.drawable.ic_menu_manage)
-            setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS)
-            setOnMenuItemClickListener {
-                showAppearanceChooser()
-                true
-            }
-        }
+        binding.btnAppearance.setOnClickListener { showAppearanceChooser() }
 
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
