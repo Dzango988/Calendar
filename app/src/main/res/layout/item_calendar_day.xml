@@ -2,17 +2,19 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/day_cell_size"
+    android:layout_height="48dp"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="2dp">
 
     <TextView
         android:id="@+id/tvDay"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
         android:gravity="center"
-        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:fontFamily="sans"
+        android:textStyle="medium"
         tools:text="15" />
 
     <View
