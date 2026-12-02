@@ -6,18 +6,19 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="12dp"
-    android:layout_marginVertical="5dp"
-    app:cardCornerRadius="20dp"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="22dp"
     app:cardBackgroundColor="@color/glass_card"
     app:strokeColor="@color/glass_stroke"
-    app:cardElevation="0dp"
+    app:cardElevation="2dp"
     app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="14dp"
+        android:padding="15dp"
+        android:background="@drawable/bg_glass_panel"
         android:gravity="center_vertical">
 
         <!-- Цветовой индикатор -->
@@ -59,6 +60,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:textAppearance="?attr/textAppearanceLabelSmall"
+                    android:fontFamily="sans"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     tools:text="15 мар" />
 
