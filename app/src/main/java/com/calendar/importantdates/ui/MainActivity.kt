@@ -20,6 +20,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.calendar.importantdates.ui.theme.ThemePrefs
+import com.calendar.importantdates.ui.theme.GlassBackdropDrawable
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -48,25 +49,36 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         applyPaletteBackground()
 
-        setSupportActionBar(binding.toolbar)
         val isDebug = (applicationInfo.flags and
             android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        binding.toolbar.findViewById<android.widget.TextView>(R.id.tvPreviewBadge).visibility =
-            if (isDebug) View.VISIBLE else View.GONE
-        binding.toolbar.findViewById<android.widget.ImageButton>(R.id.btnAppearance)
-            .setOnClickListener { showAppearanceChooser() }
+        binding.tvPreviewBadge.visibility = if (isDebug) View.VISIBLE else View.GONE
+        binding.btnAppearance.setOnClickListener { showAppearanceChooser() }
+        binding.btnHeaderBack.setOnClickListener { navController.navigateUp() }
 
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
 
-        val appBarConfiguration = AppBarConfiguration(
-            setOf(R.id.calendarFragment, R.id.eventsListFragment)
-        )
-        setupActionBarWithNavController(navController, appBarConfiguration)
         binding.bottomNavigation.setupWithNavController(navController)
+        binding.btnToday.setOnClickListener {
+            if (navController.currentDestination?.id == R.id.calendarFragment) {
+                navHostFragment.childFragmentManager.setFragmentResult("glass_go_today", Bundle())
+            } else {
+                navController.popBackStack(R.id.calendarFragment, false)
+                navHostFragment.childFragmentManager.setFragmentResult("glass_go_today", Bundle())
+            }
+        }
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            if (destination.id == R.id.calendarFragment) {
+            val isCalendar = destination.id == R.id.calendarFragment
+            val topLevel = isCalendar || destination.id == R.id.eventsListFragment
+            binding.tvHeaderTitle.text = when (destination.id) {
+                R.id.calendarFragment -> "Календарь"
+                R.id.eventsListFragment -> "События"
+                else -> "Добавить событие"
+            }
+            binding.btnHeaderBack.visibility = if (topLevel) View.GONE else View.VISIBLE
+            binding.btnToday.visibility = if (isCalendar) View.VISIBLE else View.GONE
+            if (isCalendar) {
                 if (!bannerRequested) loadCalendarBanner()
                 binding.calendarBannerContainer.visibility =
                     if (bannerLoaded) View.VISIBLE else View.GONE
@@ -85,23 +97,7 @@ class MainActivity : AppCompatActivity() {
     private fun applyPaletteBackground() {
         val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
-        val palette = ThemePrefs.paletteIndex(this)
-        val colors = if (dark) {
-            when (palette) {
-                1 -> intArrayOf(Color.rgb(20, 37, 57), Color.rgb(12, 19, 34))
-                2 -> intArrayOf(Color.rgb(11, 46, 53), Color.rgb(8, 20, 32))
-                3 -> intArrayOf(Color.rgb(39, 40, 44), Color.rgb(17, 18, 21))
-                else -> intArrayOf(Color.rgb(32, 28, 53), Color.rgb(16, 17, 29))
-            }
-        } else {
-            when (palette) {
-                1 -> intArrayOf(Color.rgb(218, 236, 255), Color.rgb(245, 249, 255))
-                2 -> intArrayOf(Color.rgb(214, 245, 242), Color.rgb(240, 250, 250))
-                3 -> intArrayOf(Color.rgb(226, 228, 233), Color.rgb(249, 249, 250))
-                else -> intArrayOf(Color.rgb(236, 226, 251), Color.rgb(248, 238, 255))
-            }
-        }
-        binding.root.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors)
+        binding.root.background = GlassBackdropDrawable(dark, ThemePrefs.paletteIndex(this))
     }
 
     private fun showAppearanceChooser() {
@@ -124,6 +120,7 @@ class MainActivity : AppCompatActivity() {
                         }
                         ThemePrefs.saveNightMode(this, mode)
                         AppCompatDelegate.setDefaultNightMode(mode)
+                        recreate()
                     }
                     3 -> {
                         ThemePrefs.randomizePalette(this)
