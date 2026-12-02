@@ -34,17 +34,23 @@
         <item name="colorOnPrimary">#072B63</item>
         <item name="colorPrimaryContainer">#234B7C</item>
         <item name="colorSecondary">#AFC8EA</item>
+        <item name="colorSecondaryContainer">#2A486C</item>
+        <item name="colorOnSecondaryContainer">#D3E5FF</item>
     </style>
     <style name="Theme.ImportantDates.Teal" parent="Theme.ImportantDates">
         <item name="colorPrimary">#75DCE0</item>
         <item name="colorOnPrimary">#00383B</item>
         <item name="colorPrimaryContainer">#15565A</item>
         <item name="colorSecondary">#9ECFD0</item>
+        <item name="colorSecondaryContainer">#235155</item>
+        <item name="colorOnSecondaryContainer">#D0F5F1</item>
     </style>
     <style name="Theme.ImportantDates.Graphite" parent="Theme.ImportantDates">
         <item name="colorPrimary">#D6D8DF</item>
         <item name="colorOnPrimary">#282A30</item>
         <item name="colorPrimaryContainer">#494D55</item>
         <item name="colorSecondary">#BFC1CA</item>
+        <item name="colorSecondaryContainer">#454951</item>
+        <item name="colorOnSecondaryContainer">#E4E5EC</item>
     </style>
 </resources>
