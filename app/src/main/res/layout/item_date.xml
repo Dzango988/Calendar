@@ -17,89 +17,87 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="15dp"
-        
+        android:padding="16dp"
         android:gravity="center_vertical">
 
-        <!-- Цветовой индикатор -->
         <View
             android:id="@+id/colorIndicator"
             android:layout_width="4dp"
-            android:layout_height="48dp"
+            android:layout_height="54dp"
             android:layout_marginEnd="12dp"
-            android:background="@drawable/bg_color_circle" />
+            android:background="@drawable/bg_color_circle"/>
 
-        <!-- Контент -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
 
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:fontFamily="sans"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                android:maxLines="2"
+                android:ellipsize="end"
+                tools:text="День Конституции"/>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
                 <TextView
-                    android:id="@+id/tvTitle"
-                    android:layout_width="0dp"
+                    android:id="@+id/tvCategory"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                    android:fontFamily="sans"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    tools:text="День рождения Мамы" />
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorPrimary"
+                    tools:text="🎉 Праздник"/>
 
                 <TextView
                     android:id="@+id/tvDate"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:textAppearance="?attr/textAppearanceLabelSmall"
-                    android:fontFamily="sans"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:gravity="end"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    tools:text="15 мар" />
-
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    tools:text="12 дек (каждый год)"/>
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvCategory"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceLabelSmall"
-                android:textColor="?attr/colorPrimary"
-                tools:text="🎂 День рождения" />
 
             <TextView
                 android:id="@+id/tvDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="6dp"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:maxLines="2"
                 android:ellipsize="end"
                 android:visibility="gone"
                 tools:text="Не забыть купить подарок" />
-
         </LinearLayout>
 
-        <!-- Кнопка удаления -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDelete"
             style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="4dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:contentDescription="Удалить событие"
             app:icon="@drawable/ic_delete"
             app:iconGravity="textStart"
             app:iconPadding="0dp"
-            android:visibility="gone" />
-
+            android:visibility="gone"/>
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>
