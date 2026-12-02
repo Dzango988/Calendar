@@ -110,8 +110,9 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_glass_nav"
             app:labelVisibilityMode="labeled"
-            app:itemIconTint="?attr/colorOnSurface"
-            app:itemTextColor="?attr/colorOnSurface"
+            app:itemIconTint="@color/glass_navigation_colors"
+            app:itemTextColor="@color/glass_navigation_colors"
+            app:itemActiveIndicatorColor="@color/glass_card"
             app:menu="@menu/bottom_nav_menu" />
     </FrameLayout>
 </LinearLayout>
