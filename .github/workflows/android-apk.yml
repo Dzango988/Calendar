@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - claude/android-calendar-app-7980P
+      - feature/liquid-glass-theme-picker
     paths:
       - 'app/**'
       - '*.gradle'
