@@ -76,7 +76,7 @@
             android:text="Сегодня"
             android:textSize="13sp"
             android:fontFamily="sans"
-            android:textStyle="medium"
+            android:textStyle="normal"
             android:textColor="?attr/colorPrimary" />
     </LinearLayout>
 
