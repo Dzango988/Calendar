@@ -5,6 +5,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
+import androidx.appcompat.app.AppCompatDelegate
+import com.calendar.importantdates.ui.theme.ThemePrefs
 import com.calendar.importantdates.data.db.AppDatabase
 import com.calendar.importantdates.data.db.DateCategory
 import com.calendar.importantdates.data.db.ImportantDate
@@ -20,6 +22,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppCompatDelegate.setDefaultNightMode(ThemePrefs.nightMode(this))
         createNotificationChannel()
         seedHolidaysIfNeeded()
     }

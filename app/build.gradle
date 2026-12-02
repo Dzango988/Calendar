@@ -39,6 +39,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Install the design preview alongside the RuStore app; never replace users' data.
+            applicationIdSuffix ".preview"
+            versionNameSuffix "-design-preview"
+        }
         release {
             if (signingConfigs.findByName('release') != null) {
                 signingConfig signingConfigs.release

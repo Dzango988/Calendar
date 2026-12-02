@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ImportantDates" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_on_primary_container</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_on_secondary_container</item>
+        <item name="colorSurface">@color/md_theme_surface</item>
+        <item name="colorOnSurface">@color/md_theme_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_on_surface_variant</item>
+        <item name="colorOutline">@color/md_theme_outline</item>
+        <item name="colorError">@color/md_theme_error</item>
+        <item name="colorOnError">@color/md_theme_on_error</item>
+        <item name="android:colorBackground">@color/md_theme_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.ImportantDates.Splash" parent="Theme.ImportantDates">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Theme.ImportantDates.Fullscreen" parent="Theme.ImportantDates">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Theme.ImportantDates.Lavender" parent="Theme.ImportantDates" />
+    <style name="Theme.ImportantDates.Ice" parent="Theme.ImportantDates">
+        <item name="colorPrimary">#99C4FF</item>
+        <item name="colorOnPrimary">#072B63</item>
+        <item name="colorPrimaryContainer">#234B7C</item>
+        <item name="colorSecondary">#AFC8EA</item>
+    </style>
+    <style name="Theme.ImportantDates.Teal" parent="Theme.ImportantDates">
+        <item name="colorPrimary">#75DCE0</item>
+        <item name="colorOnPrimary">#00383B</item>
+        <item name="colorPrimaryContainer">#15565A</item>
+        <item name="colorSecondary">#9ECFD0</item>
+    </style>
+    <style name="Theme.ImportantDates.Graphite" parent="Theme.ImportantDates">
+        <item name="colorPrimary">#D6D8DF</item>
+        <item name="colorOnPrimary">#282A30</item>
+        <item name="colorPrimaryContainer">#494D55</item>
+        <item name="colorSecondary">#BFC1CA</item>
+    </style>
+</resources>

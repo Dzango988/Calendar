@@ -5,12 +5,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="@android:color/transparent">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingBottom="80dp"
+        android:paddingBottom="20dp"
         android:clipToPadding="false">
 
         <LinearLayout
@@ -22,15 +22,20 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="12dp"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="2dp">
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="14dp"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="@color/glass_card"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/glass_stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="16dp">
 
                     <!-- Заголовок месяца и кнопки навигации -->
                     <LinearLayout
@@ -78,6 +83,7 @@
                         android:id="@+id/rvCalendarGrid"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
                         android:nestedScrollingEnabled="false" />
 
                 </LinearLayout>
@@ -88,18 +94,21 @@
                 android:id="@+id/layoutDayEvents"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
+                android:layout_marginHorizontal="16dp"
                 android:layout_marginBottom="8dp"
                 android:visibility="gone"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="0dp"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="@color/glass_card"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/glass_stroke"
+                >
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="16dp">
 
                     <!-- Заголовок дня + кнопка добавить -->
                     <LinearLayout
@@ -125,7 +134,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="36dp"
                             android:text="+ Добавить"
-                            android:textSize="12sp"
+                            android:textSize="13sp"
+                            android:fontFamily="sans"
+                            android:textStyle="normal"
+                            android:textAllCaps="false"
                             app:iconSize="16dp" />
 
                     </LinearLayout>
@@ -171,6 +183,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
+        app:backgroundTint="?attr/colorPrimary"
+        app:tint="?attr/colorOnPrimary"
         android:layout_margin="@dimen/fab_margin"
         android:layout_marginBottom="72dp"
         android:contentDescription="@string/add_date"

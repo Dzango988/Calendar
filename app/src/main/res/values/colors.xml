@@ -33,4 +33,8 @@
     <color name="event_dot">#FF6B6B</color>
     <color name="surface_variant">#E7E0EC</color>
     <color name="divider">#CAC4D0</color>
+    <color name="glass_card">#DDFCFBFF</color>
+    <color name="glass_stroke">#CFFFFFFF</color>
+    <color name="glass_gradient_top">#EDE7FD</color>
+    <color name="glass_gradient_bottom">#DBE9F9</color>
 </resources>

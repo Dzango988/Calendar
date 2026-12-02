@@ -37,4 +37,21 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <!-- Palette overlays: Material DayNight automatically supplies light/dark tokens. -->
+    <style name="Theme.ImportantDates.Lavender" parent="Theme.ImportantDates" />
+    <style name="Theme.ImportantDates.Ice" parent="Theme.ImportantDates">
+        <item name="colorPrimary">#2466CF</item>
+        <item name="colorPrimaryContainer">#D6E6FF</item>
+        <item name="colorSecondary">#54739A</item>
+    </style>
+    <style name="Theme.ImportantDates.Teal" parent="Theme.ImportantDates">
+        <item name="colorPrimary">#007D85</item>
+        <item name="colorPrimaryContainer">#C0F0EF</item>
+        <item name="colorSecondary">#41797A</item>
+    </style>
+    <style name="Theme.ImportantDates.Graphite" parent="Theme.ImportantDates">
+        <item name="colorPrimary">#575D66</item>
+        <item name="colorPrimaryContainer">#DFE2E7</item>
+        <item name="colorSecondary">#62666D</item>
+    </style>
 </resources>
