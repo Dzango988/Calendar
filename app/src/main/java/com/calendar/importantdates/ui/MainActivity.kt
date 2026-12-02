@@ -15,6 +15,9 @@ import com.yandex.mobile.ads.common.ImpressionData
 import kotlin.math.roundToInt
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.calendar.importantdates.ui.theme.ThemePrefs
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -36,11 +39,20 @@ class MainActivity : AppCompatActivity() {
     ) { /* handle if needed */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(ThemePrefs.themeRes(this))
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbar)
+        binding.toolbar.menu.add("Оформление").apply {
+            setIcon(android.R.drawable.ic_menu_manage)
+            setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS)
+            setOnMenuItemClickListener {
+                showAppearanceChooser()
+                true
+            }
+        }
 
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
@@ -66,6 +78,50 @@ class MainActivity : AppCompatActivity() {
                 notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
+    }
+
+    private fun showAppearanceChooser() {
+        val options = arrayOf(
+            "☀ Светлая тема",
+            "☾ Тёмная тема",
+            "◐ Как в системе",
+            "🎲 Случайная палитра",
+            "Выбрать цвет"
+        )
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Оформление")
+            .setItems(options) { _, choice ->
+                when (choice) {
+                    0, 1, 2 -> {
+                        val mode = when (choice) {
+                            0 -> AppCompatDelegate.MODE_NIGHT_NO
+                            1 -> AppCompatDelegate.MODE_NIGHT_YES
+                            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                        }
+                        ThemePrefs.saveNightMode(this, mode)
+                        AppCompatDelegate.setDefaultNightMode(mode)
+                    }
+                    3 -> {
+                        ThemePrefs.randomizePalette(this)
+                        recreate()
+                    }
+                    4 -> showPaletteChooser()
+                }
+            }
+            .show()
+    }
+
+    private fun showPaletteChooser() {
+        val options = arrayOf("Лавандовая", "Ледяная голубая", "Бирюзовая", "Графитовая")
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Цветовая палитра")
+            .setSingleChoiceItems(options, ThemePrefs.paletteIndex(this)) { dialog, selected ->
+                ThemePrefs.savePalette(this, selected)
+                dialog.dismiss()
+                recreate()
+            }
+            .setNegativeButton("Отмена", null)
+            .show()
     }
 
     private fun loadCalendarBanner() {
