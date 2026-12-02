@@ -49,7 +49,8 @@ class MainActivity : AppCompatActivity() {
         applyPaletteBackground()
 
         setSupportActionBar(binding.toolbar)
-        binding.btnAppearance.setOnClickListener { showAppearanceChooser() }
+        binding.toolbar.findViewById<android.widget.ImageButton>(R.id.btnAppearance)
+            .setOnClickListener { showAppearanceChooser() }
 
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
