@@ -1,6 +1,7 @@
 package com.calendar.importantdates.ui.calendar
 
 import android.view.LayoutInflater
+import com.google.android.material.color.MaterialColors
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -32,15 +33,15 @@ class CalendarDayAdapter(
 
             when {
                 day.isSelected -> {
-                    binding.tvDay.setBackgroundResource(com.calendar.importantdates.R.drawable.bg_day_selected)
+                    binding.tvDay.setBackgroundResource(com.calendar.importantdates.R.drawable.bg_glass_selected)
                     binding.tvDay.setTextColor(
-                        binding.root.context.getColor(com.calendar.importantdates.R.color.white)
+                        MaterialColors.getColor(binding.tvDay, com.google.android.material.R.attr.colorOnPrimary)
                     )
                 }
                 day.isToday -> {
-                    binding.tvDay.setBackgroundResource(com.calendar.importantdates.R.drawable.bg_day_today)
+                    binding.tvDay.setBackgroundResource(com.calendar.importantdates.R.drawable.bg_glass_today)
                     binding.tvDay.setTextColor(
-                        binding.root.context.getColor(com.calendar.importantdates.R.color.md_theme_primary)
+                        MaterialColors.getColor(binding.tvDay, com.google.android.material.R.attr.colorPrimary)
                     )
                 }
                 day.isWeekend -> {
@@ -52,7 +53,7 @@ class CalendarDayAdapter(
                 else -> {
                     binding.tvDay.background = null
                     binding.tvDay.setTextColor(
-                        binding.root.context.getColor(com.calendar.importantdates.R.color.on_surface)
+                        MaterialColors.getColor(binding.tvDay, com.google.android.material.R.attr.colorOnSurface)
                     )
                 }
             }
