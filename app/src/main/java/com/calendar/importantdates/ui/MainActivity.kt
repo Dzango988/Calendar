@@ -49,6 +49,10 @@ class MainActivity : AppCompatActivity() {
         applyPaletteBackground()
 
         setSupportActionBar(binding.toolbar)
+        val isDebug = (applicationInfo.flags and
+            android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        binding.toolbar.findViewById<android.widget.TextView>(R.id.tvPreviewBadge).visibility =
+            if (isDebug) View.VISIBLE else View.GONE
         binding.toolbar.findViewById<android.widget.ImageButton>(R.id.btnAppearance)
             .setOnClickListener { showAppearanceChooser() }
 
