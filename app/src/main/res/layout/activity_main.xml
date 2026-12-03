@@ -9,7 +9,7 @@
     <LinearLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="76dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="14dp"
@@ -32,9 +32,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Календарь"
-            android:textSize="22sp"
-            android:fontFamily="sans"
-            android:textStyle="bold"
+            android:textSize="24sp"
+            android:fontFamily="sans-medium"
+            android:textStyle="normal"
             android:singleLine="true"
             android:ellipsize="end"
             android:textColor="?attr/colorOnSurface" />
@@ -102,13 +102,13 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:paddingTop="7dp"
-        android:paddingBottom="8dp"
+        android:paddingBottom="9dp"
         android:background="@android:color/transparent">
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_glass_nav"
+            android:background="@android:color/transparent"
             app:labelVisibilityMode="labeled"
             app:itemIconTint="@color/glass_navigation_colors"
             app:itemTextColor="@color/glass_navigation_colors"
