@@ -16,8 +16,8 @@
     <color name="md_theme_background">#12131D</color>
     <color name="md_theme_error">#FFB4AB</color>
     <color name="md_theme_on_error">#690005</color>
-    <color name="glass_card">#D927293B</color>
-    <color name="glass_stroke">#667D809D</color>
+    <color name="glass_card">#782B3043</color>
+    <color name="glass_stroke">#8897A5CB</color>
     <color name="glass_gradient_top">#202438</color>
     <color name="glass_gradient_bottom">#11121B</color>
     <color name="weekend_color">#FF858E</color>
@@ -26,4 +26,6 @@
     <color name="surface_variant">#383844</color>
     <color name="divider">#554F63</color>
     <color name="on_surface">#F0ECF5</color>
+    <color name="glass_highlight">#8A66728F</color>
+    <color name="glass_lowlight">#4A20283D</color>
 </resources>

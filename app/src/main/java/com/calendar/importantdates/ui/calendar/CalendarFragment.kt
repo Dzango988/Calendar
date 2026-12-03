@@ -34,7 +34,9 @@ class CalendarFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setupMenu()
+        parentFragmentManager.setFragmentResultListener("glass_go_today", viewLifecycleOwner) { _, _ ->
+            viewModel.goToToday()
+        }
         setupCalendarGrid()
         setupDatesRecyclerView()
         setupClickListeners()

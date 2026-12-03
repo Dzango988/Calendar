@@ -6,11 +6,16 @@ on:
     branches:
       - claude/android-calendar-app-7980P
       - feature/liquid-glass-theme-picker
+      - feature/liquid-glass-v2
     paths:
       - 'app/**'
       - '*.gradle'
       - 'gradle/**'
       - '.github/workflows/android-apk.yml'
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -33,9 +38,20 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
       - name: Build installable test APK
-        run: gradle :app:assembleDebug :app:assembleRelease --stacktrace
+        run: |
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt $attempt/3"
+            if gradle :app:assembleDebug :app:assembleRelease --stacktrace; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build attempt failed; retrying dependency resolution"
+              sleep 15
+            fi
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
-          name: calendar-liquid-glass-preview
+          name: calendar-liquid-glass-v2-preview
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
