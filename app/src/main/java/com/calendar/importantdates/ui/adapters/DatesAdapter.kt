@@ -1,6 +1,9 @@
 package com.calendar.importantdates.ui.adapters
 
 import android.graphics.Color
+import android.content.res.Configuration
+import com.calendar.importantdates.ui.theme.LiquidGlassDrawable
+import com.calendar.importantdates.ui.theme.ThemePrefs
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -62,6 +65,10 @@ class DatesAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DateViewHolder {
         val binding = ItemDateBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val context = parent.context
+        val dark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        binding.glassDateSurface.background = LiquidGlassDrawable(
+            dark, ThemePrefs.paletteIndex(context), context.resources.displayMetrics.density, 22f)
         return DateViewHolder(binding)
     }
 
