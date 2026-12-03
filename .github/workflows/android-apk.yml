@@ -8,6 +8,7 @@ on:
       - feature/liquid-glass-theme-picker
       - feature/liquid-glass-v2
       - feature/liquid-glass-v3
+      - feature/liquid-glass-v3-1
     paths:
       - 'app/**'
       - '*.gradle'
@@ -42,7 +43,7 @@ jobs:
         run: |
           for attempt in 1 2 3; do
             echo "Gradle build attempt $attempt/3"
-            if gradle :app:assembleDebug :app:assembleRelease --stacktrace; then
+            if gradle :app:assembleDebug --stacktrace; then
               exit 0
             fi
             if [ "$attempt" -lt 3 ]; then
@@ -53,6 +54,6 @@ jobs:
           exit 1
       - uses: actions/upload-artifact@v4
         with:
-          name: calendar-liquid-glass-v3-preview
+          name: calendar-liquid-glass-v3-1-preview
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
