@@ -43,8 +43,8 @@
                 android:paddingBottom="8dp"
                 android:text="@string/upcoming_events"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:fontFamily="sans"
-                android:textSize="19sp"
+                android:fontFamily="sans-medium"
+                android:textSize="21sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -118,8 +118,8 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
         android:layout_marginBottom="16dp"
-        app:backgroundTint="?attr/colorPrimaryContainer"
-        app:tint="?attr/colorOnPrimaryContainer"
+        app:backgroundTint="@color/glass_fab"
+        app:tint="?attr/colorPrimary"
         android:contentDescription="@string/add_date"
         app:srcCompat="@drawable/ic_add" />
 
