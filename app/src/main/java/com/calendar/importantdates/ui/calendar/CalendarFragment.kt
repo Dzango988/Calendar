@@ -12,6 +12,9 @@ import com.calendar.importantdates.App
 import com.calendar.importantdates.R
 import com.calendar.importantdates.databinding.FragmentCalendarBinding
 import com.calendar.importantdates.ui.adapters.DatesAdapter
+import com.calendar.importantdates.ui.theme.LiquidGlassDrawable
+import com.calendar.importantdates.ui.theme.ThemePrefs
+import android.content.res.Configuration
 import com.calendar.importantdates.utils.CalendarGridHelper
 import java.util.Calendar
 
@@ -37,6 +40,11 @@ class CalendarFragment : Fragment() {
         parentFragmentManager.setFragmentResultListener("glass_go_today", viewLifecycleOwner) { _, _ ->
             viewModel.goToToday()
         }
+        val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        val palette = ThemePrefs.paletteIndex(requireContext())
+        val density = resources.displayMetrics.density
+        binding.glassCalendarSurface.background = LiquidGlassDrawable(dark, palette, density, 30f)
+        binding.glassEventsSurface.background = LiquidGlassDrawable(dark, palette, density, 30f)
         setupCalendarGrid()
         setupDatesRecyclerView()
         setupClickListeners()
