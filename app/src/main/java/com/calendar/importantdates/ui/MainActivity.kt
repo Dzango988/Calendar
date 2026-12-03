@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.calendar.importantdates.ui.theme.ThemePrefs
 import com.calendar.importantdates.ui.theme.GlassBackdropDrawable
+import com.calendar.importantdates.ui.theme.LiquidGlassDrawable
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -48,6 +49,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyPaletteBackground()
+        val darkTheme = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        binding.bottomNavigation.background = LiquidGlassDrawable(darkTheme, ThemePrefs.paletteIndex(this), resources.displayMetrics.density, 33f)
 
         val isDebug = (applicationInfo.flags and
             android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0

@@ -20,22 +20,24 @@
 
             <!-- Карточка Календаря -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/glassCalendarPanel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="12dp"
-                app:cardElevation="2dp"
-                app:cardCornerRadius="28dp"
-                app:cardBackgroundColor="@color/glass_card"
-                app:strokeWidth="1dp"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="30dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:strokeWidth="0dp"
                 app:strokeColor="@color/glass_stroke">
 
                 <LinearLayout
+                    android:id="@+id/glassCalendarSurface"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp"
+                    android:padding="19dp"
                     >
 
                     <!-- Заголовок месяца и кнопки навигации -->
@@ -63,9 +65,9 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:textAppearance="?attr/textAppearanceTitleMedium"
-                            android:textSize="20sp"
-                            android:fontFamily="sans"
-                            android:textStyle="bold"
+                            android:textSize="22sp"
+                            android:fontFamily="sans-medium"
+                            android:textStyle="normal"
                             tools:text="Апрель 2026" />
 
                         <com.google.android.material.button.MaterialButton
@@ -102,18 +104,19 @@
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginBottom="8dp"
                 android:visibility="gone"
-                app:cardElevation="2dp"
-                app:cardCornerRadius="28dp"
-                app:cardBackgroundColor="@color/glass_card"
-                app:strokeWidth="1dp"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="30dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:strokeWidth="0dp"
                 app:strokeColor="@color/glass_stroke"
                 >
 
                 <LinearLayout
+                    android:id="@+id/glassEventsSurface"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp"
+                    android:padding="19dp"
                     >
 
                     <!-- Заголовок дня + кнопка добавить -->
@@ -147,7 +150,7 @@
                             app:iconGravity="textStart"
                             app:iconPadding="3dp"
                             app:backgroundTint="@color/glass_card"
-                            app:strokeWidth="1dp"
+                            app:strokeWidth="0dp"
                             app:strokeColor="@color/glass_stroke"
                             android:textColor="?attr/colorPrimary"
                             android:textSize="14sp"
