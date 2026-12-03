@@ -39,4 +39,5 @@
     <color name="glass_gradient_bottom">#DBE9F9</color>
     <color name="glass_highlight">#E7FFFFFF</color>
     <color name="glass_lowlight">#66F8FAFF</color>
+    <color name="glass_fab">#BFF7F2FF</color>
 </resources>

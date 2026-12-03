@@ -26,7 +26,7 @@
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="12dp"
-                app:cardElevation="0dp"
+                app:cardElevation="3dp"
                 app:cardCornerRadius="30dp"
                 app:cardBackgroundColor="@android:color/transparent"
                 app:strokeWidth="0dp"
@@ -37,7 +37,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="19dp"
+                    android:padding="20dp"
                     >
 
                     <!-- Заголовок месяца и кнопки навигации -->
@@ -53,7 +53,7 @@
                             style="@style/Widget.Material3.Button.IconButton"
                             android:layout_width="42dp"
                             android:layout_height="42dp"
-                            app:backgroundTint="?attr/colorSurfaceVariant"
+                            app:backgroundTint="@color/glass_card"
                             app:icon="@drawable/ic_arrow_left"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp" />
@@ -65,7 +65,7 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:textAppearance="?attr/textAppearanceTitleMedium"
-                            android:textSize="22sp"
+                            android:textSize="23sp"
                             android:fontFamily="sans-medium"
                             android:textStyle="normal"
                             tools:text="Апрель 2026" />
@@ -202,8 +202,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        app:backgroundTint="?attr/colorPrimaryContainer"
-        app:tint="?attr/colorOnPrimaryContainer"
+        app:backgroundTint="@color/glass_fab"
+        app:tint="?attr/colorPrimary"
         android:layout_margin="@dimen/fab_margin"
         android:layout_marginBottom="16dp"
         android:contentDescription="@string/add_date"

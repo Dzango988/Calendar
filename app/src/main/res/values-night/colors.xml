@@ -28,4 +28,5 @@
     <color name="on_surface">#F0ECF5</color>
     <color name="glass_highlight">#8A66728F</color>
     <color name="glass_lowlight">#4A20283D</color>
+    <color name="glass_fab">#A14C3A79</color>
 </resources>

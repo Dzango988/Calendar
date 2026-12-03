@@ -4,6 +4,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
 import android.graphics.LinearGradient
+import android.graphics.RadialGradient
 import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.RectF
@@ -37,14 +38,27 @@ class LiquidGlassDrawable(
             bounds.right - inset, bounds.bottom - inset)
         val radius = cornerDp * density
         val fill = if (dark) {
-            intArrayOf(0xB24C435F.toInt(), 0x704C425E, 0x955B5270.toInt())
+            intArrayOf(0xA95A4D79.toInt(), 0x704A466E, 0xB24B416D.toInt())
         } else {
-            intArrayOf(0xEAFFFFFF.toInt(), 0xB8FFFFFF.toInt(), 0xD4FFFFFF.toInt())
+            intArrayOf(0xE5FFFFFF.toInt(), 0x9EFFFFFF.toInt(), 0xCDFFFFFF.toInt())
         }
         paint.style = Paint.Style.FILL
         paint.shader = LinearGradient(rect.left, rect.top, rect.right, rect.bottom,
             fill, floatArrayOf(0f, 0.46f, 1f), Shader.TileMode.CLAMP)
         canvas.drawRoundRect(rect, radius, radius, paint)
+        paint.shader = null
+
+        // A broad specular glow simulates the soft reflections of curved glass.
+        val glow = if (dark) 0x669D82D8 else 0xAFFFFFFF.toInt()
+        paint.shader = RadialGradient(rect.left + rect.width() * 0.2f,
+            rect.top - rect.height() * 0.1f,
+            maxOf(rect.width(), rect.height()) * 0.87f,
+            intArrayOf(glow, Color.TRANSPARENT), null, Shader.TileMode.CLAMP)
+        canvas.save()
+        val clip = android.graphics.Path().apply { addRoundRect(rect, radius, radius, android.graphics.Path.Direction.CW) }
+        canvas.clipPath(clip)
+        canvas.drawRoundRect(rect, radius, radius, paint)
+        canvas.restore()
         paint.shader = null
 
         // The bright rim is subtle on the dark palette, crisp on the light palette.
@@ -63,7 +77,7 @@ class LiquidGlassDrawable(
         paint.color = Color.argb(if (dark) 65 else 42,
             Color.red(accent), Color.green(accent), Color.blue(accent))
         canvas.drawArc(rect.left, rect.top, rect.right, rect.bottom,
-            200f, 105f, false, paint)
+            198f, 120f, false, paint)
 
         paint.style = Paint.Style.FILL
         paint.shader = null

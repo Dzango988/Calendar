@@ -50,7 +50,12 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         applyPaletteBackground()
         val darkTheme = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        binding.bottomNavigation.background = LiquidGlassDrawable(darkTheme, ThemePrefs.paletteIndex(this), resources.displayMetrics.density, 33f)
+        val palette = ThemePrefs.paletteIndex(this)
+        val density = resources.displayMetrics.density
+        binding.bottomNavigation.background = LiquidGlassDrawable(darkTheme, palette, density, 33f)
+        binding.btnAppearance.background = LiquidGlassDrawable(darkTheme, palette, density, 22f)
+        binding.btnToday.background = LiquidGlassDrawable(darkTheme, palette, density, 22f)
+        binding.tvPreviewBadge.background = LiquidGlassDrawable(darkTheme, palette, density, 16f)
 
         val isDebug = (applicationInfo.flags and
             android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
