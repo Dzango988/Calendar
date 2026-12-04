@@ -9,6 +9,7 @@ on:
       - feature/liquid-glass-v2
       - feature/liquid-glass-v3
       - feature/liquid-glass-v3-1
+      - feature/liquid-glass-v3-1-light-fix
     paths:
       - 'app/**'
       - '*.gradle'
@@ -54,6 +55,6 @@ jobs:
           exit 1
       - uses: actions/upload-artifact@v4
         with:
-          name: calendar-liquid-glass-v3-1-preview
+          name: calendar-liquid-glass-3-1-1-light-preview
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
