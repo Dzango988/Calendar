@@ -14,6 +14,7 @@ import com.calendar.importantdates.databinding.FragmentCalendarBinding
 import com.calendar.importantdates.ui.adapters.DatesAdapter
 import com.calendar.importantdates.ui.theme.LiquidGlassDrawable
 import com.calendar.importantdates.ui.theme.ThemePrefs
+import com.calendar.importantdates.ui.theme.LightGlassStyle
 import android.content.res.Configuration
 import com.calendar.importantdates.utils.CalendarGridHelper
 import java.util.Calendar
@@ -45,6 +46,14 @@ class CalendarFragment : Fragment() {
         val density = resources.displayMetrics.density
         binding.glassCalendarSurface.background = LiquidGlassDrawable(dark, palette, density, 30f)
         binding.glassEventsSurface.background = LiquidGlassDrawable(dark, palette, density, 30f)
+        if (!dark) {
+            LightGlassStyle.button(binding.btnPrevMonth, density)
+            LightGlassStyle.button(binding.btnNextMonth, density)
+            LightGlassStyle.button(binding.btnAddForDay, density)
+            LightGlassStyle.fab(binding.fabAddDate, density)
+            LightGlassStyle.pressFeedback(binding.fabAddDate)
+            LightGlassStyle.pressFeedback(binding.btnAddForDay)
+        }
         setupCalendarGrid()
         setupDatesRecyclerView()
         setupClickListeners()

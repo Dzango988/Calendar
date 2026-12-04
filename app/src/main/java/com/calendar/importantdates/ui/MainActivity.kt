@@ -22,6 +22,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.calendar.importantdates.ui.theme.ThemePrefs
 import com.calendar.importantdates.ui.theme.GlassBackdropDrawable
 import com.calendar.importantdates.ui.theme.LiquidGlassDrawable
+import com.calendar.importantdates.ui.theme.LightGlassStyle
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -56,6 +57,13 @@ class MainActivity : AppCompatActivity() {
         binding.btnAppearance.background = LiquidGlassDrawable(darkTheme, palette, density, 22f)
         binding.btnToday.background = LiquidGlassDrawable(darkTheme, palette, density, 22f)
         binding.tvPreviewBadge.background = LiquidGlassDrawable(darkTheme, palette, density, 16f)
+        if (!darkTheme) {
+            binding.btnAppearance.elevation = 2.5f * density
+            binding.btnToday.elevation = 2.5f * density
+            binding.bottomNavigation.elevation = 4f * density
+            LightGlassStyle.pressFeedback(binding.btnAppearance)
+            LightGlassStyle.pressFeedback(binding.btnToday)
+        }
 
         val isDebug = (applicationInfo.flags and
             android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
