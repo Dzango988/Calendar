@@ -37,6 +37,10 @@ class LiquidGlassDrawable(
         rect.set(bounds.left + inset, bounds.top + inset,
             bounds.right - inset, bounds.bottom - inset)
         val radius = cornerDp * density
+        if (!dark) {
+            drawLightGlass(canvas, radius)
+            return
+        }
         val fill = if (dark) {
             intArrayOf(0xA95A4D79.toInt(), 0x704A466E, 0xB24B416D.toInt())
         } else {
@@ -81,6 +85,47 @@ class LiquidGlassDrawable(
 
         paint.style = Paint.Style.FILL
         paint.shader = null
+    }
+
+    /** Light-only material: luminous upper rim, airy translucent body, no hard arc artifacts. */
+    private fun drawLightGlass(canvas: Canvas, radius: Float) {
+        paint.style = Paint.Style.FILL
+        paint.shader = LinearGradient(
+            rect.left, rect.top, rect.right, rect.bottom,
+            intArrayOf(0xECFFFFFF.toInt(), 0xB6FFFFFF.toInt(), 0xD9F9F7FF.toInt()),
+            floatArrayOf(0f, 0.54f, 1f), Shader.TileMode.CLAMP
+        )
+        canvas.drawRoundRect(rect, radius, radius, paint)
+        paint.shader = null
+
+        // Broad pearly reflection, clipped to the rounded panel.
+        val highlight = android.graphics.Path().apply {
+            addRoundRect(rect, radius, radius, android.graphics.Path.Direction.CW)
+        }
+        canvas.save()
+        canvas.clipPath(highlight)
+        paint.shader = RadialGradient(
+            rect.left + rect.width() * 0.14f,
+            rect.top - rect.height() * 0.28f,
+            maxOf(rect.width(), rect.height()) * 1.2f,
+            intArrayOf(0xDFFFFFFF.toInt(), 0x00FFFFFF),
+            null, Shader.TileMode.CLAMP
+        )
+        canvas.drawRoundRect(rect, radius, radius, paint)
+        paint.shader = null
+        canvas.restore()
+
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 1.35f * density
+        paint.color = 0xFFFFFFFF.toInt()
+        canvas.drawRoundRect(rect, radius, radius, paint)
+        // A softly tinted secondary rim establishes depth without an inset rectangle.
+        paint.strokeWidth = 0.55f * density
+        paint.color = Color.argb(69, Color.red(accent), Color.green(accent), Color.blue(accent))
+        rect.inset(1.4f * density, 1.4f * density)
+        canvas.drawRoundRect(rect, radius - 1.4f * density,
+            radius - 1.4f * density, paint)
+        paint.style = Paint.Style.FILL
     }
 
     override fun setAlpha(alpha: Int) = Unit
