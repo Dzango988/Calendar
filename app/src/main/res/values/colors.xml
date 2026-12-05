@@ -33,11 +33,11 @@
     <color name="event_dot">#FF6B6B</color>
     <color name="surface_variant">#E7E0EC</color>
     <color name="divider">#CAC4D0</color>
-    <color name="glass_card">#C8FFFFFF</color>
-    <color name="glass_stroke">#F4FFFFFF</color>
+    <color name="glass_card">#A8FFFFFF</color>
+    <color name="glass_stroke">#DFFFFFFF</color>
     <color name="glass_gradient_top">#F7F3FF</color>
-    <color name="glass_gradient_bottom">#E9DFFF</color>
+    <color name="glass_gradient_bottom">#EEE5FF</color>
     <color name="glass_highlight">#E7FFFFFF</color>
     <color name="glass_lowlight">#66F8FAFF</color>
-    <color name="glass_fab">#DFF8F1FF</color>
+    <color name="glass_fab">#CCFAF5FF</color>
 </resources>
