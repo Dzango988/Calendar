@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.calendar.importantdates.App
 import com.calendar.importantdates.databinding.FragmentEventsListBinding
 import com.calendar.importantdates.ui.adapters.DatesAdapter
+import com.calendar.importantdates.ui.theme.LightGlassStyle
 import java.util.Calendar
 
 class EventsListFragment : Fragment() {
@@ -51,6 +52,13 @@ class EventsListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (LightGlassStyle.isLight(requireContext())) {
+            val density = resources.displayMetrics.density
+            LightGlassStyle.button(binding.btnSyncGoogleCalendar, density)
+            LightGlassStyle.button(binding.btnToggleAll, density)
+            LightGlassStyle.fab(binding.fabAddDate, density)
+            LightGlassStyle.pressFeedback(binding.fabAddDate)
+        }
         setupAdapters()
         observeViewModel()
     }

@@ -21,10 +21,10 @@ class GlassBackdropDrawable(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     private val backgrounds = arrayOf(
-        intArrayOf(0xFFF1E7FD.toInt(), 0xFFF7EEF8.toInt()),
-        intArrayOf(0xFFDFECFF.toInt(), 0xFFF5F9FF.toInt()),
-        intArrayOf(0xFFDDF5F0.toInt(), 0xFFF3FAF9.toInt()),
-        intArrayOf(0xFFE9EAEE.toInt(), 0xFFFAFAFC.toInt())
+        intArrayOf(0xFFF7F3FF.toInt(), 0xFFF1E9FB.toInt()),
+        intArrayOf(0xFFF4F9FF.toInt(), 0xFFE5EEFF.toInt()),
+        intArrayOf(0xFFF4FCFA.toInt(), 0xFFE1F5F1.toInt()),
+        intArrayOf(0xFFFAFAFC.toInt(), 0xFFE9ECF3.toInt())
     )
     private val darkBackgrounds = arrayOf(
         intArrayOf(0xFF24182E.toInt(), 0xFF11111E.toInt()),
@@ -45,13 +45,30 @@ class GlassBackdropDrawable(
         paint.shader = LinearGradient(0f, 0f, width, height, colors[0], colors[1], Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, width, height, paint)
         paint.shader = null
-        val glow = accents[index]
-        glow(canvas, width * 0.83f, height * 0.13f, width * 0.8f,
-            glow, if (dark) 92 else 84)
-        glow(canvas, width * 0.08f, height * 0.49f, width * 0.71f,
-            if (dark) 0xFF6274FC.toInt() else 0xFF8DBEFF.toInt(), if (dark) 61 else 66)
-        glow(canvas, width * 0.84f, height * 0.76f, width * 0.85f,
-            if (index == 2) 0xFF91BAF5.toInt() else glow, if (dark) 65 else 63)
+        if (dark) {
+            // Preserve the previously approved dark-theme lighting.
+            val glow = accents[index]
+            glow(canvas, width * 0.83f, height * 0.13f, width * 0.8f,
+                glow, 92)
+            glow(canvas, width * 0.08f, height * 0.49f, width * 0.71f,
+                0xFF6274FC.toInt(), 61)
+            glow(canvas, width * 0.84f, height * 0.76f, width * 0.85f,
+                if (index == 2) 0xFF91BAF5.toInt() else glow, 65)
+        } else {
+            // Three very broad, pre-softened light pools behind translucent panels.
+            val secondary = when (index) {
+                1 -> 0xFFCFE5FF.toInt()
+                2 -> 0xFFB7EAE4.toInt()
+                3 -> 0xFFCBD2E0.toInt()
+                else -> 0xFFE9DFFF.toInt()
+            }
+            glow(canvas, width * 0.84f, height * 0.15f, width * 1.12f,
+                secondary, 164)
+            glow(canvas, width * 0.08f, height * 0.47f, width * 1.2f,
+                0xFFDDE8FF.toInt(), 123)
+            glow(canvas, width * 0.78f, height * 0.83f, width * 1.05f,
+                if (index == 0) 0xFFF5E5FA.toInt() else secondary, 113)
+        }
     }
 
     private fun glow(canvas: Canvas, x: Float, y: Float, radius: Float, color: Int, alpha: Int) {
